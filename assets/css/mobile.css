@@ -573,72 +573,205 @@
 /* ---------------------------------------------------------------------
    Traffic growth chart - home "Web App Analytics", every width
    ---------------------------------------------------------------------
-   Drawn by assets/js/traffic-chart.js, modelled on the Never Ending A&R
-   growth chart: stacked areas, a bright line on each layer's top edge, deep
-   tinted fills, recessive year bands, grid and axis labels, and a
-   crosshair + tooltip. Text wears the text greys, never a series colour;
-   a colour key beside a name carries identity. */
-.growth-chart {
-  margin: 0 0 34px;
-}
+   Drawn by assets/js/traffic-chart.js. Top to bottom: a row of project
+   tabs (dot + name over the total; the row is the filter and the legend),
+   a summary row for the selected project, then the chart, modelled on the
+   Never Ending A&R one: stacked areas, a bright line on each layer's top
+   edge over a deep tinted fill, recessive bands, grid and labels, and a
+   crosshair + tooltip. Everything sits flat on the section panel, with no
+   inner card. Text wears the text greys, never a series colour; a colour
+   dot beside a name carries identity. */
 
-.growth-head {
-  margin-bottom: 18px;
-}
-
-.growth-head h5 {
-  margin: 0;
-  color: #fff;
-  line-height: 1.2;
-}
-
-.growth-total {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.growth-sub {
-  color: #999;
-  font-size: 15px;
-  font-weight: 400;
-}
-
-.growth-legend {
+/* project tabs: one row that grows to fill when it fits and scrolls
+   sideways when it doesn't (phones, tablets). No scroll snapping: it
+   fought the script that scrolls a picked tab into view. */
+.growth-filter {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 10px;
+  margin: 0 -30px 22px;
+  padding: 2px 30px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.growth-legend li {
+.growth-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.growth-filter.fade-r {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+.growth-filter.fade-l {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+}
+
+.growth-filter.fade-l.fade-r {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+.gf-chip {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 11px 16px 12px;
+  border: 1px solid #353637;
+  border-radius: 16px;
+  background: transparent;
+  color: #999;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.gf-chip:hover {
+  border-color: #555;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.gf-chip.is-on {
+  border-color: #ec6090;
+  background: #27292a;
+}
+
+.gf-chip:focus-visible {
+  outline: 2px solid #ec6090;
+  outline-offset: 2px;
+}
+
+.gf-label {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #999;
   font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.growth-legend b {
+.gf-chip.is-on .gf-name {
   color: #fff;
-  font-weight: 600;
 }
 
-.growth-legend .growth-legend-pending {
-  color: #666;
+.gf-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* no colour until a project has data: a hollow ring keeps the slot */
+.gf-dot-pending {
+  border: 1.5px solid #666;
+}
+
+.gf-value {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.gf-value.is-pending {
+  padding-top: 4px;
+  color: #777;
+  font-size: 13px;
+  font-weight: 400;
   font-style: italic;
 }
 
-.growth-key {
-  display: inline-block;
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
+/* summary row for the selected tab */
+.growth-chart {
+  margin: 0;
 }
 
+.growth-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #353637;
+}
+
+.gs-thumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.gs-thumb.is-brand {
+  padding: 9px;
+  background: #27292a;
+  object-fit: contain;
+}
+
+.gs-text {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.gs-name {
+  margin: 0 0 4px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.gs-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gs-meta li {
+  white-space: nowrap;
+}
+
+/* the separator trails the item before it, so a wrapped line never
+   starts with a dot */
+.gs-meta li:not(:last-child)::after {
+  content: "\00b7";
+  margin: 0 8px;
+  color: #666;
+}
+
+.gs-sub {
+  margin: 2px 0 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  /* a very long domain may break rather than push the row wide */
+  overflow-wrap: anywhere;
+}
+
+.gs-visit {
+  flex: none;
+  margin-left: auto;
+}
+
+.gs-visit[hidden] {
+  display: none;
+}
+
+/* the chart */
 .growth-body {
   position: relative;
   border-radius: 8px;
@@ -656,6 +789,18 @@
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.growth-svg .g-area,
+.growth-svg .g-line,
+.growth-svg .g-dot-end {
+  transition: opacity 0.35s ease;
+}
+
+.growth-svg.g-enter .g-area,
+.growth-svg.g-enter .g-line,
+.growth-svg.g-enter .g-dot-end {
+  opacity: 0;
 }
 
 .g-band {
@@ -772,7 +917,15 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  margin: 0 -5px;
+  padding: 1px 5px;
+  border-radius: 5px;
   font-size: 12px;
+}
+
+/* the layer under the mouse */
+.g-tip-rows li.is-hover {
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .g-tip-rows em {
@@ -781,10 +934,53 @@
   font-style: normal;
 }
 
+.g-tip-rows li.is-hover em {
+  color: #fff;
+}
+
 .g-tip-rows b {
   margin-left: 12px;
   color: #fff;
   font-weight: 600;
+}
+
+.g-key {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.g-tip-hint {
+  margin-top: 5px;
+  color: #777;
+  font-size: 11px;
+}
+
+/* a project with no data yet */
+.g-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 24px;
+  border: 1px dashed #353637;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.g-empty strong {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.g-empty span {
+  max-width: 340px;
+  color: #999;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .growth-note {
@@ -794,19 +990,67 @@
   line-height: 1.5;
 }
 
+/* the panel's side padding drops on small screens; the tab row bleeds to
+   the panel edge to match */
 @media (max-width: 767px) {
-  .growth-total {
-    font-size: 24px;
+  .growth-filter {
+    margin-left: -20px;
+    margin-right: -20px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
-  .growth-sub {
+  .gf-chip {
+    padding: 9px 14px 10px;
+  }
+
+  .gf-value {
+    font-size: 17px;
+  }
+
+  .growth-summary {
+    gap: 14px 12px;
+  }
+
+  .gs-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .gs-thumb.is-brand {
+    padding: 6px;
+  }
+
+  .gs-name {
+    font-size: 16px;
+  }
+
+  .gs-meta,
+  .gs-sub {
+    font-size: 12px;
+  }
+
+  .gs-meta li:not(:last-child)::after {
+    margin: 0 6px;
+  }
+
+  .gs-visit {
+    flex: 1 1 100%;
+    margin-left: 0;
+  }
+
+  .gs-visit a {
     display: block;
-    margin-top: 4px;
-    font-size: 13px;
+    text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gf-chip,
+  .growth-svg .g-area,
+  .growth-svg .g-line,
+  .growth-svg .g-dot-end,
   .g-cross,
   .g-dot-hover,
   .g-tip {

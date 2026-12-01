@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="assets/css/owl.css" />
     <link rel="stylesheet" href="assets/css/animate.css" />
     <link rel="stylesheet" href="assets/css/site-search.css" />
-    <link rel="stylesheet" href="assets/css/mobile.css?v=9" />
+    <link rel="stylesheet" href="assets/css/mobile.css?v=13" />
     <link rel="stylesheet" href="assets/css/consent.css?v=1" />
     <link rel="stylesheet" href="assets/css/quote-button.css?v=3" />
 
@@ -296,25 +296,34 @@
                 <div class="heading-section">
                   <h4><em>Web App</em> Analytics</h4>
                 </div>
-                <!-- Portfolio traffic growth chart, drawn by assets/js/traffic-chart.js
-                     (styles: "Traffic growth chart" in assets/css/mobile.css).
-                     The data below is the only place to edit. Totals are
-                     traffic since launch and always shown with a "+".
-                     Reserved's is its GA4 event count for the last 30 days
-                     (read 2026-12-01), a floor on its total. Only launch
-                     dates and today's totals are known, so each layer is a
-                     straight line between them; add "points": [{"date":
-                     "YYYY-MM-DD", "total": n}] to a project when real
-                     history is available. Colours are fixed per project
-                     (validated in stack order, oldest launch at the bottom);
-                     a new project takes the next slot: #9887ef, #eb6263. -->
-                <figure class="growth-chart" aria-labelledby="growth-title">
-                  <div class="growth-head">
-                    <h5 id="growth-title"><span class="growth-total">133.9K+</span> <span class="growth-sub">total traffic across the portfolio</span></h5>
-                    <ul class="growth-legend" aria-label="Total traffic by project"></ul>
+                <!-- Traffic by project, drawn by assets/js/traffic-chart.js (styles:
+                     "Traffic growth chart" in assets/css/mobile.css). The tabs,
+                     the summary row and the chart all come from the #traffic-data
+                     JSON below, which is the only place to edit. Totals are
+                     traffic since launch and always shown with a "+". Reserved's
+                     is its GA4 event count for the last 30 days (read
+                     2026-12-01), a floor on its total. Only launch dates and
+                     today's totals are known, so each project is a straight line
+                     between them; add "points": [{"date": "YYYY-MM-DD",
+                     "total": n}] to a project when real history is available.
+                     Colours are fixed per project (validated in stack order,
+                     oldest launch at the bottom); a new project takes the next
+                     slot: #9887ef, #eb6263. -->
+                <div class="growth-filter" role="radiogroup" aria-label="Show traffic for"></div>
+                <figure class="growth-chart" aria-labelledby="growth-name">
+                  <div class="growth-summary">
+                    <img class="gs-thumb is-brand" src="assets/images/brand/dvelupmint-icon.svg" alt="" width="56" height="56" />
+                    <div class="gs-text">
+                      <h5 class="gs-name" id="growth-name">All projects</h5>
+                      <ul class="gs-meta"><li>7 projects</li><li>6 live</li></ul>
+                      <p class="gs-sub">Tracked since May 2022</p>
+                    </div>
+                    <div class="gs-visit main-border-button" hidden>
+                      <a href="#" target="_blank" rel="noopener noreferrer">Visit Site</a>
+                    </div>
                   </div>
-                  <div class="growth-body" data-chart="traffic" tabindex="0" role="group" aria-label="Traffic over time. Use the left and right arrow keys to step through months." aria-describedby="growth-note"></div>
-                  <p class="growth-note" id="growth-note">Today's totals are measured. Each layer runs in a straight line from that project's launch to today, so earlier points are estimates.</p>
+                  <div class="growth-body" data-chart="traffic" tabindex="0" role="group" aria-label="Traffic over time. Use the left and right arrow keys to step through it." aria-describedby="growth-note"></div>
+                  <p class="growth-note" id="growth-note">Today's totals are measured; each layer runs in a straight line from that project's launch, so earlier points are estimates.</p>
                   <!-- a table hidden with .visually-hidden still sizes to its content and widened
                        a 360px page, so the wrapper carries the class -->
                   <div class="visually-hidden">
@@ -336,119 +345,24 @@
                     {
                       "asOf": "2026-12-01",
                       "projects": [
-                        { "name": "Reserved", "launch": "2026-10-24", "total": 4600, "color": "#0aac23" },
-                        { "name": "AE-OC", "launch": "2023-06-01", "total": 42500, "color": "#00a888" },
-                        { "name": "L.A.U.R.A", "launch": "2022-09-01", "total": 33900, "color": "#e76624" },
-                        { "name": "Never Ending A&R", "launch": "2026-06-01", "total": 13700, "color": "#e24d8b" },
-                        { "name": "REALGSTA", "launch": null, "total": null, "color": null },
-                        { "name": "TG6", "launch": "2026-04-01", "total": 20100, "color": "#d28e05" },
-                        { "name": "R.H.A.C.", "launch": "2022-05-01", "total": 19100, "color": "#338ced" }
+                        { "name": "Reserved", "launch": "2026-10-24", "launchLabel": "October 24, 2026", "total": 4600, "color": "#0aac23",
+                          "status": "Live", "domain": "reservedwayornoway.com", "url": "https://reservedwayornoway.com/", "image": "assets/images/Reserved.jpeg" },
+                        { "name": "AE-OC", "launch": "2023-06-01", "launchLabel": "June 2023", "total": 42500, "color": "#00a888",
+                          "status": "Live", "domain": "automotiveentertainmentoc.com", "url": "https://automotiveentertainmentoc.com/", "image": "assets/images/AEOC.jpeg" },
+                        { "name": "L.A.U.R.A", "launch": "2022-09-01", "launchLabel": "September 2022", "total": 33900, "color": "#e76624",
+                          "status": "Live", "domain": "laurala.org", "url": "https://www.laurala.org/", "image": "assets/images/LAURA.jpeg" },
+                        { "name": "Never Ending A&R", "launch": "2026-06-01", "launchLabel": "June 2026", "total": 13700, "color": "#e24d8b",
+                          "status": "Live", "domain": "neverending-ar.com", "url": "https://neverending-ar.com/", "image": "assets/images/NeverEndingAR.jpeg" },
+                        { "name": "REALGSTA", "launch": null, "launchLabel": null, "total": null, "color": null,
+                          "status": "Launching Soon", "domain": "d-velopr.github.io/realgsta", "url": "https://d-velopr.github.io/realgsta/", "image": "assets/images/REALGSTA.jpeg" },
+                        { "name": "TG6", "launch": "2026-04-01", "launchLabel": "April 2026", "total": 20100, "color": "#d28e05",
+                          "status": "Live", "domain": "teamglitch6.com", "url": "https://teamglitch6.com/", "image": "assets/images/TG6.jpeg" },
+                        { "name": "R.H.A.C.", "launch": "2022-05-01", "launchLabel": "May 2022", "total": 19100, "color": "#338ced",
+                          "status": "Live", "domain": "d-velopr.github.io/RHAC", "url": "https://d-velopr.github.io/RHAC/", "image": "assets/images/RHACLA.jpeg" }
                       ]
                     }
                   </script>
                 </figure>
-                <div class="item">
-                  <ul>
-                    <li>
-                      <img
-                        src="assets/images/Reserved.jpeg"
-                        alt="Reserved"
-                        class="templatemo-item"
-                      />
-                    </li>
-                    <li>
-                      <h4>RESERVED</h4>
-                      <span>reservedwayornoway.com</span>
-                    </li>
-                    <li>
-                      <h4>Launched</h4>
-                      <span>October 24, 2026</span>
-                    </li>
-                    <li>
-                      <h4>Total Traffic</h4>
-                      <!-- GA4 event count, last 30 days, read 2026-12-01; a floor on the
-                           total since the October 24 launch, hence the + -->
-                      <span>4.6K+</span>
-                    </li>
-                    <li>
-                      <h4>Status</h4>
-                      <span>Live</span>
-                    </li>
-                    <li>
-                      <div class="main-border-button">
-                        <a href="https://reservedwayornoway.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-                <div class="item">
-                  <ul>
-                    <li>
-                      <img
-                        src="assets/images/AEOC.jpeg"
-                        alt="AE-OC"
-                        class="templatemo-item"
-                      />
-                    </li>
-                    <li>
-                      <h4>AE-OC</h4>
-                      <span>automotiveentertainmentoc.com</span>
-                    </li>
-                    <li>
-                      <h4>Launched</h4>
-                      <!-- TODO: replace TBD with real launch date -->
-                      <span>June 2023</span>
-                    </li>
-                    <li>
-                      <h4>Total Traffic</h4>
-                      <!-- TODO: replace TBD with real figure -->
-                      <span>42.5K+</span>
-                    </li>
-                    <li>
-                      <h4>Status</h4>
-                      <span>Live</span>
-                    </li>
-                    <li>
-                      <div class="main-border-button">
-                        <a href="https://automotiveentertainmentoc.com/" target="_blank" rel="noopener noreferrer">Visit Site</a>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-                <div class="item last-item">
-                  <ul>
-                    <li>
-                      <img
-                        src="assets/images/LAURA.jpeg"
-                        alt="L.A.U.R.A"
-                        class="templatemo-item"
-                      />
-                    </li>
-                    <li>
-                      <h4>L.A.U.R.A</h4>
-                      <span>laurala.org</span>
-                    </li>
-                    <li>
-                      <h4>Launched</h4>
-                      <!-- TODO: replace TBD with real launch date -->
-                      <span>September 2022</span>
-                    </li>
-                    <li>
-                      <h4>Total Traffic</h4>
-                      <!-- TODO: replace TBD with real figure -->
-                      <span>33.9K+</span>
-                    </li>
-                    <li>
-                      <h4>Status</h4>
-                      <span>Live</span>
-                    </li>
-                    <li>
-                      <div class="main-border-button">
-                        <a href="https://laurala.org/" target="_blank" rel="noopener noreferrer">Visit Site</a>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
               </div>
               <div class="col-lg-12">
                 <div class="main-button">
@@ -491,7 +405,7 @@
     <script src="assets/js/tabs.js"></script>
     <script src="assets/js/popup.js"></script>
     <script src="assets/js/custom.js?v=2"></script>
-    <script src="assets/js/traffic-chart.js?v=2"></script>
+    <script src="assets/js/traffic-chart.js?v=9"></script>
     <script src="assets/js/site-search.js"></script>
   </body>
 </html>
