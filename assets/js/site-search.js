@@ -13,8 +13,8 @@
     // ----- Projects -----
     { title: "Reserved", subtitle: "reservedwayornoway.com", url: "https://reservedwayornoway.com/", kind: "project", keywords: "reserved way or no way cannabis brand flower store locator client site", external: true },
     { title: "AE-OC", subtitle: "automotiveentertainmentoc.com", url: "https://automotiveentertainmentoc.com/", kind: "project", keywords: "automotive entertainment aeoc automotiveentoc events orange county car show client site", external: true },
-    { title: "Never Ending A&R", subtitle: "neverending-ar.com", url: "https://neverending-ar.com/", kind: "project", keywords: "music label artists records a&r client site", external: true },
     { title: "L.A.U.R.A", subtitle: "laurala.org", url: "https://www.laurala.org/", kind: "project", keywords: "nonprofit charity foundation community los angeles client site", external: true },
+    { title: "Never Ending A&R", subtitle: "neverending-ar.com", url: "https://neverending-ar.com/", kind: "project", keywords: "music label artists records a&r client site", external: true },
     { title: "REALGSTA", subtitle: "d-velopr.github.io/realgsta", url: "https://d-velopr.github.io/realgsta/", kind: "project", keywords: "realgsta g$ta gsta realgsta.com apparel hats trucker airbrushed puffer jacket shop store ecommerce client site", external: true },
     { title: "TG6", subtitle: "teamglitch6.com", url: "https://teamglitch6.com/", kind: "project", keywords: "team glitch6 streaming gaming agency client site", external: true },
     { title: "R.H.A.C.", subtitle: "d-velopr.github.io/RHAC", url: "https://d-velopr.github.io/RHAC/", kind: "project", keywords: "rhac rhacla nonprofit advocacy support community client site", external: true },
