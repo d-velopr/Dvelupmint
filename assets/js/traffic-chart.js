@@ -9,9 +9,9 @@
  *
  * The chart is modelled on the Never Ending A&R growth chart: stacked areas
  * from zero, a bright line on each layer's top edge over a deep tinted fill,
- * alternating bands and a gridded y-axis in round steps. Clicking or
- * tapping anywhere on it (or Enter on the focused chart) opens one popup
- * with every project's total today. "All
+ * alternating bands and a gridded y-axis in round steps. While a finger
+ * touches it (or the mouse is over it, or Enter on the focused chart) one
+ * popup shows every project's total today. "All
  * projects" stacks every launched project (oldest launch at the bottom);
  * picking one project redraws the chart with just that project, both axes
  * zoomed to its life since launch. Hand-rolled SVG; no chart library.
@@ -489,8 +489,8 @@
       });
     }
 
-    /* one simple popup: today's total for every project, whatever point
-       was clicked. In a single-project view that project's row is lit. */
+    /* one simple popup: today's total for every project, wherever the
+       finger or mouse is. In a single-project view that project's row is lit. */
     function show(atX, atY) {
       tip.textContent = "";
       tip.appendChild(el("strong", null, fmtK(portfolioTotal) + "+"));
@@ -509,7 +509,7 @@
       tip.appendChild(rows);
       host.classList.add("is-open");
 
-      // beside the click, kept inside the chart's box
+      // just above the finger / pointer, kept inside the chart's box
       var box = host.getBoundingClientRect();
       var half = tip.offsetWidth / 2 + 4;
       tip.style.left = Math.max(half, Math.min(box.width - half, atX)) + "px";
@@ -517,10 +517,32 @@
     }
     function hide() { host.classList.remove("is-open"); }
 
-    svg.addEventListener("click", function (ev) {
+    /* press-and-hold: the popup shows while a finger touches the chart (or
+       the mouse is over it), sits just above that point as it moves, and
+       goes away the moment the finger lifts or the mouse leaves. A finger
+       that starts scrolling the page cancels it too. */
+    var touching = false;
+    function at(ev) {
       var box = host.getBoundingClientRect();
       show(ev.clientX - box.left, ev.clientY - box.top);
+    }
+    svg.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse") return;
+      touching = true;
+      at(ev);
     });
+    svg.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType === "mouse" || touching) at(ev);
+    });
+    function lift(ev) {
+      if (ev.pointerType !== "mouse") touching = false;
+      hide();
+    }
+    svg.addEventListener("pointerup", function (ev) { if (ev.pointerType !== "mouse") lift(ev); });
+    svg.addEventListener("pointercancel", lift);
+    svg.addEventListener("pointerleave", lift);
+    // a long press would otherwise open the phone's context menu
+    svg.addEventListener("contextmenu", function (ev) { if (touching) ev.preventDefault(); });
 
     // keyboard: Enter / Space opens it over today's point
     api = {
@@ -561,11 +583,6 @@
     }
   });
   host.addEventListener("blur", function () { api.hide(); });
-
-  // a click or tap anywhere else puts the popup away
-  document.addEventListener("click", function (ev) {
-    if (!host.contains(ev.target)) api.hide();
-  });
 
   // first paint: "All projects", no fade
   chips.forEach(function (c, i) {

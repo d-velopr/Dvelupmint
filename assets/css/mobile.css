@@ -578,7 +578,7 @@
    name over the total; the row is the filter and the legend). The chart
    is modelled on the Never Ending A&R one: stacked areas, a bright line
    on each layer's top edge over a deep tinted fill, recessive bands, grid and labels, and a
-   a click-for-totals popup. Everything sits flat on the section panel, with no
+   a touch-and-hold totals popup. Everything sits flat on the section panel, with no
    inner card. Text wears the text greys, never a series colour; a colour
    dot beside a name carries identity. */
 
@@ -777,7 +777,11 @@
   position: relative;
   border-radius: 8px;
   outline: none;
-  cursor: pointer;
+  /* holding a finger on the chart shows the popup; don't select text or
+     raise the phone's long-press callout */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .growth-body:focus-visible {
