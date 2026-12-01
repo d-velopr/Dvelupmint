@@ -15,8 +15,9 @@
    right. The cards in a view stretch to the tallest (flex stage below) and
    the row is pushed to the card's bottom, so the rows line up across a
    view. The domain is metadata - 12px grey, the real destination printed in
-   full. A long domain may break across lines (preferably before its .com,
-   via <wbr />); the figure never wraps. */
+   full, on one line - except AE-OC's, the one domain too long for that,
+   which wraps under itself. The carousel shows three per view from 992px
+   and four from 1400px so the rest fit. The figure never wraps. */
 .most-popular .owl-popular .item {
   display: flex;
   flex-direction: column;
@@ -36,7 +37,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   margin-top: auto;
   padding-top: 7px;
 }
@@ -47,9 +48,20 @@
 
 .most-popular .item .card-domain {
   min-width: 0;
+  overflow: hidden;
   font-size: 12px;
   line-height: 1.5;
-  /* break only when it must; the <wbr /> before the TLD is the first choice */
+  /* one line; on a phone narrower than any we test, trim with an ellipsis
+     rather than spill out of the card */
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* AE-OC's domain is the one exception: too long for one line beside the
+   figure in most layouts, it wraps under itself, preferably before .com */
+.most-popular .item .card-domain.is-long {
+  overflow: visible;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 

@@ -167,9 +167,10 @@
 	resetAutoplayOnInteraction('.owl-collection');
 
 	// Home "Most Popular" projects. Swipe or drag on any screen, arrows beside
-	// the heading, dots underneath. Four cards to a view from 992px keeps the
-	// density the founder wants (between 992 and 1199 a long domain wraps
-	// under itself instead); two on tablets; one on phones, with
+	// the heading, dots underneath. Three cards to a view from 992px and four
+	// from 1400px: every domain but AE-OC's has to fit on one line beside its
+	// traffic figure, and four across is too narrow for that below 1400px
+	// (founder's call); two on tablets; one on phones, with
 	// stagePadding showing a sliver of the next card so it reads as swipeable.
 	// Autoplay follows the other carousels' 9s/12s pace, pauses on hover, and
 	// stays off for visitors who ask for reduced motion.
@@ -208,7 +209,7 @@
 			responsive: {
 				0: {
 					items: 1,
-					stagePadding: 28,
+					stagePadding: 24,
 					autoplayTimeout: 9000
 				},
 				576: {
@@ -219,6 +220,9 @@
 					items: 2
 				},
 				992: {
+					items: 3
+				},
+				1400: {
 					items: 4
 				}
 			}
