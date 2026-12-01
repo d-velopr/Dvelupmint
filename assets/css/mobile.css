@@ -479,17 +479,6 @@
     max-height: none;
   }
 
-  /* Home hero: "APPLICATIONS" is wider than the banner at 35px. */
-  .main-banner {
-    min-height: 0;
-    padding: 48px 22px;
-  }
-
-  .main-banner h4 {
-    font-size: 27px;
-    line-height: 1.25;
-  }
-
   /* Home "Web App Analytics" and the Analytics page rows. The template's
      767px rule asks for one column, but its 992px rule comes later in the
      file with the same !important and wins, so phones got two 48% columns
@@ -1026,5 +1015,72 @@
   .growth-svg .g-dot-end,
   .g-tip {
     transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Home hero - every width
+   ---------------------------------------------------------------------
+   The logo, centred on the section panel with a soft pink / purple glow
+   from the logo's own colours. .hero-media is the backdrop layer and is
+   where a <video class="hero-video"> goes later (see the comment in
+   index.html); it fills the frame and the logo can stay on top. */
+.hero {
+  position: relative;
+  display: grid;
+  /* the template gives every <section> a 120px top margin */
+  margin-top: 0;
+  place-items: center;
+  min-height: clamp(220px, 30vw, 400px);
+  padding: 48px 40px;
+  overflow: hidden;
+  border-radius: 23px;
+  background: #1f2122;
+  isolation: isolate;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 90% at 22% 30%, rgba(232, 93, 144, 0.18), transparent 70%),
+    radial-gradient(55% 85% at 80% 75%, rgba(214, 79, 248, 0.14), transparent 70%);
+}
+
+.hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-logo {
+  width: min(640px, 100%);
+  margin: 0;
+  line-height: 0;
+}
+
+/* dvelupmint-logo.svg is 690x219 but its artwork only fills x 37-643,
+   y 37-137, leaving a wide empty band underneath. The crop window frames
+   the artwork plus 6px so the logo sits truly centred. */
+.hero-logo-crop {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 618 / 112;
+}
+
+.hero-logo-crop img {
+  display: block;
+  width: 111.65%;
+  max-width: none;
+  height: auto;
+  margin: -5.016% 0 0 -5.016%;
+}
+
+@media (max-width: 767px) {
+  .hero {
+    border-radius: 18px;
+    padding: 36px 24px;
   }
 }
