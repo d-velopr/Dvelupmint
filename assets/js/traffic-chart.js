@@ -256,7 +256,9 @@
 
   if (filter) {
     filter.textContent = "";
-    [{ id: "all", name: "All projects", total: portfolioTotal }].concat(projects).forEach(function (p) {
+    // only projects with data get a tab; REALGSTA joins once it launches and
+    // has a total, but still counts toward "7 projects" in the summary
+    [{ id: "all", name: "All projects", total: portfolioTotal }].concat(live).forEach(function (p) {
       // a metric tab: colour dot + name over the total, so the row is the
       // filter and the legend at once
       var b = el("button", "gf-chip");
