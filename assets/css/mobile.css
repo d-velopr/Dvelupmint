@@ -1059,21 +1059,22 @@
 /* ---------------------------------------------------------------------
    Home hero - every width
    ---------------------------------------------------------------------
-   The logo, centred on the section panel with a soft pink / purple glow
-   from the logo's own colours. .hero-media is the backdrop layer and is
+   The logo, centred with a soft pink / purple glow from the logo's own
+   colours. The hero sits above the page card, not inside it: it takes the
+   card's #27292a and full width, the header clearance the card used to
+   have, and the card follows 30px below. .hero-media is the backdrop layer and is
    where a <video class="hero-video"> goes later (see the comment in
    index.html); it fills the frame and the logo can stay on top. */
 .hero {
   position: relative;
   display: grid;
-  /* the template gives every <section> a 120px top margin */
-  margin-top: 0;
   place-items: center;
   min-height: clamp(220px, 30vw, 400px);
+  margin-top: 110px;
   padding: 48px 40px;
   overflow: hidden;
   border-radius: 23px;
-  background: #1f2122;
+  background: #27292a;
   isolation: isolate;
 }
 
@@ -1116,9 +1117,24 @@
   margin: -5.016% 0 0 -5.016%;
 }
 
+.hero + .page-content {
+  margin-top: 30px;
+}
+
+/* Most Popular kept a top margin to clear the hero when both shared the
+   card; now it opens the card, so the card's own padding is enough */
+.hero + .page-content .most-popular {
+  margin-top: 0;
+}
+
 @media (max-width: 767px) {
   .hero {
+    margin-top: 100px;
     border-radius: 18px;
     padding: 36px 24px;
+  }
+
+  .hero + .page-content {
+    margin-top: 16px;
   }
 }
