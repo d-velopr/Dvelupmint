@@ -550,13 +550,33 @@
 
   .game-details .content .right-info ul {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 22px 12px;
   }
 
   .game-details .content .right-info ul li {
     width: auto;
   }
+}
+
+/* Analytics overview tiles. The star rating was removed, leaving three
+   tiles, so they share the row in thirds; the template's first-tile rule
+   painted the star yellow and would now paint the traffic icon yellow. */
+@media (min-width: 768px) {
+  .game-details .content .right-info ul li {
+    width: 32%;
+  }
+}
+
+.game-details .content .right-info ul li:first-child i {
+  color: #ec6090;
+}
+
+/* The portfolio name floats left; with the rating gone the one-line stat
+   list on the right no longer props the box open, so it must contain the
+   float itself (phones already did this). */
+.game-details .content .left-info {
+  display: flow-root;
 }
 
 /* ---------------------------------------------------------------------
