@@ -79,6 +79,22 @@
    stood taller than their neighbours. A flex stage stretches every slide to
    the tallest one, and the card fills its slide. The template's card bottom
    margin and calc() height were there for the grid rows and go. */
+/* No panel around Most Popular. It used to be a #1f2122 panel inside the
+   #27292a page card, holding #27292a project cards - three nested rounded
+   boxes, with 30px of panel padding eating into every thumbnail. The heading
+   and carousel now sit straight on the page card, so the cards get that
+   width back, and take the panel's darker #1f2122 so they still stand off
+   the page background. */
+.most-popular {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.most-popular .owl-popular .item {
+  background-color: #1f2122;
+}
+
 .owl-popular {
   position: relative;
 }
@@ -139,7 +155,7 @@
   padding: 0;
   border: 1px solid #353637;
   border-radius: 50%;
-  background: #27292a;
+  background: #1f2122;
   color: #ccc;
   font-size: 14px;
   display: inline-flex;
@@ -199,9 +215,12 @@
 }
 
 /* The grid left 30px under the last card row; the dots now take that
-   place, so the button only needs a little air above it. */
+   place, so the button only needs a little air above it. With no panel
+   any more, the template's -53px pull (half the pill hanging off the panel
+   edge) has nothing to hang off and goes too. */
 .most-popular .owl-popular + .main-button {
   margin-top: 12px;
+  margin-bottom: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -406,7 +425,6 @@
     padding: 12px;
   }
 
-  .most-popular,
   .gaming-library,
   .featured-games,
   .top-downloaded,
