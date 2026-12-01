@@ -70,6 +70,147 @@
   word-break: break-all;
 }
 
+/* Home "Most Popular" swipe carousel (.owl-popular, set up in custom.js).
+   The cards used to sit in a Bootstrap grid and stack six deep on a phone;
+   Owl now lays them out in a row you swipe, four to a view from 992px so the
+   card widths match what the long-URL rules above were measured against.
+
+   Owl sizes each slide but not its height, so cards with a two-line domain
+   stood taller than their neighbours. A flex stage stretches every slide to
+   the tallest one, and the card fills its slide. The template's card bottom
+   margin and calc() height were there for the grid rows and go. */
+.owl-popular {
+  position: relative;
+}
+
+.owl-popular .owl-stage {
+  display: flex;
+}
+
+.owl-popular .owl-item {
+  display: flex;
+}
+
+.most-popular .owl-popular .item {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0;
+}
+
+.owl-popular.owl-drag .owl-item {
+  cursor: grab;
+}
+
+.owl-popular.owl-grab .owl-item {
+  cursor: grabbing;
+}
+
+/* Arrows. Owl renders them into .popular-nav, which sits beside the heading
+   inside .heading-section, so a flex row keeps them level with the title
+   whether it is 34px on one line or 20px wrapped onto two on a phone - no
+   offsets to re-tune per breakpoint. The heading's bottom margin moves to
+   the row so the gap above the cards stays 30px. */
+.most-popular .heading-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.most-popular .heading-section h4 {
+  margin-bottom: 0;
+}
+
+.popular-nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.popular-nav.disabled {
+  display: none;
+}
+
+.popular-nav button.owl-prev,
+.popular-nav button.owl-next {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #353637;
+  border-radius: 50%;
+  background: #27292a;
+  color: #ccc;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.popular-nav button.owl-prev:hover,
+.popular-nav button.owl-next:hover {
+  background: #ec6090;
+  border-color: #ec6090;
+  color: #fff;
+}
+
+.popular-nav button:focus-visible,
+.owl-popular button.owl-dot:focus-visible {
+  outline: 2px solid #ec6090;
+  outline-offset: 2px;
+}
+
+/* Dots: one per view, the current one stretched into an accent pill. The
+   button is the 24px hit area; the span is the visible mark. */
+.owl-popular .owl-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 22px;
+}
+
+.owl-popular button.owl-dot {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.owl-popular .owl-dot span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: #4a4c4d;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.owl-popular .owl-dot.active span {
+  width: 22px;
+  background: #ec6090;
+}
+
+.owl-popular .owl-dot:hover span {
+  background: #ec6090;
+}
+
+/* The grid left 30px under the last card row; the dots now take that
+   place, so the button only needs a little air above it. */
+.most-popular .owl-popular + .main-button {
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owl-popular .owl-dot span,
+  .popular-nav button {
+    transition: none;
+  }
+}
+
 /* Home "Web App Analytics" and the Analytics page rows, 993px and up. The
    template lays these out as six inline-block cells on fixed percentages that
    do not add up the same way at every container step: at 1024px the name cell

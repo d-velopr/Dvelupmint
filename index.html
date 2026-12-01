@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="assets/css/owl.css" />
     <link rel="stylesheet" href="assets/css/animate.css" />
     <link rel="stylesheet" href="assets/css/site-search.css" />
-    <link rel="stylesheet" href="assets/css/mobile.css?v=4" />
+    <link rel="stylesheet" href="assets/css/mobile.css?v=5" />
     <link rel="stylesheet" href="assets/css/consent.css?v=1" />
     <link rel="stylesheet" href="assets/css/quote-button.css?v=3" />
 
@@ -206,92 +206,84 @@
             <!-- ***** Banner End ***** -->
 
             <!-- ***** Most Popular Start ***** -->
+            <!-- Swipe carousel (Owl, set up in assets/js/custom.js as .owl-popular).
+                 Order is fixed site-wide: Reserved, AE-OC, L.A.U.R.A,
+                 Never Ending A&R, REALGSTA, TG6 (R.H.A.C. is left off this
+                 panel). Styles live in assets/css/mobile.css. -->
             <div class="most-popular">
               <div class="row">
                 <div class="col-lg-12">
                   <div class="heading-section">
                     <h4><em>Most Popular</em> Right Now</h4>
+                    <!-- Owl renders the carousel arrows in here (navContainer). -->
+                    <div class="popular-nav"></div>
                   </div>
-                  <div class="row">
-                    <div class="col-lg-3 col-sm-6">
-                      <div class="item">
-                        <a class="card-link" href="https://reservedwayornoway.com/" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/images/Reserved.jpeg" alt="Reserved" />
-                          <h4>RESERVED<br /><span class="card-domain">reservedwayornoway<wbr />.com</span></h4>
-                          <ul>
-                            <li><i class="fa fa-star"></i> TBD</li>
-                            <li><i class="fa fa-line-chart"></i> N/A</li>
-                          </ul>
-                        </a>
-                      </div>
+                  <div class="owl-popular owl-carousel" aria-label="Most popular projects">
+                    <div class="item">
+                      <a class="card-link" href="https://reservedwayornoway.com/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/images/Reserved.jpeg" alt="Reserved" />
+                        <h4>RESERVED<br /><span class="card-domain">reservedwayornoway<wbr />.com</span></h4>
+                        <ul>
+                          <li><i class="fa fa-star"></i> TBD</li>
+                          <li><i class="fa fa-line-chart"></i> N/A</li>
+                        </ul>
+                      </a>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
-                      <div class="item">
-                        <a class="card-link long-url" href="https://automotiveentertainmentoc.com/" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/images/AEOC.jpeg" alt="AE-OC" />
-                          <h4>AE-OC</h4>
-                          <ul>
-                            <li><i class="fa fa-star"></i> 3.9</li>
-                            <li><i class="fa fa-line-chart"></i> 42.5K</li>
-                          </ul>
-                          <span class="card-domain">automotiveentertainmentoc.com</span>
-                        </a>
-                      </div>
+                    <div class="item">
+                      <a class="card-link long-url" href="https://automotiveentertainmentoc.com/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/images/AEOC.jpeg" alt="AE-OC" />
+                        <h4>AE-OC</h4>
+                        <ul>
+                          <li><i class="fa fa-star"></i> 3.9</li>
+                          <li><i class="fa fa-line-chart"></i> 42.5K</li>
+                        </ul>
+                        <span class="card-domain">automotiveentertainmentoc.com</span>
+                      </a>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
-                      <div class="item">
-                        <a class="card-link" href="https://www.laurala.org/" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/images/LAURA.jpeg" alt="L.A.U.R.A" />
-                          <h4>L.A.U.R.A<br /><span class="card-domain">laurala.org</span></h4>
-                          <ul>
-                            <li><i class="fa fa-star"></i> 4.2</li>
-                            <li><i class="fa fa-line-chart"></i> 33.9K</li>
-                          </ul>
-                        </a>
-                      </div>
+                    <div class="item">
+                      <a class="card-link" href="https://www.laurala.org/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/images/LAURA.jpeg" alt="L.A.U.R.A" />
+                        <h4>L.A.U.R.A<br /><span class="card-domain">laurala.org</span></h4>
+                        <ul>
+                          <li><i class="fa fa-star"></i> 4.2</li>
+                          <li><i class="fa fa-line-chart"></i> 33.9K</li>
+                        </ul>
+                      </a>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
-                      <div class="item">
-                        <a class="card-link" href="https://neverending-ar.com/" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/images/NeverEndingAR.jpeg" alt="Never Ending A&R" />
-                          <h4>NEVER ENDING A&R<br /><span class="card-domain">neverending-ar.com</span></h4>
-                          <ul>
-                            <li><i class="fa fa-star"></i> 4.7</li>
-                            <li><i class="fa fa-line-chart"></i> 13.7K</li>
-                          </ul>
-                        </a>
-                      </div>
+                    <div class="item">
+                      <a class="card-link" href="https://neverending-ar.com/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/images/NeverEndingAR.jpeg" alt="Never Ending A&R" />
+                        <h4>NEVER ENDING A&R<br /><span class="card-domain">neverending-ar.com</span></h4>
+                        <ul>
+                          <li><i class="fa fa-star"></i> 4.7</li>
+                          <li><i class="fa fa-line-chart"></i> 13.7K</li>
+                        </ul>
+                      </a>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
-                      <div class="item">
-                        <a class="card-link long-url" href="https://d-velopr.github.io/realgsta/" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/images/REALGSTA.jpeg" alt="REALGSTA" />
-                          <h4>REALGSTA</h4>
-                          <ul>
-                            <li><i class="fa fa-star"></i> TBD</li>
-                            <li><i class="fa fa-line-chart"></i> N/A</li>
-                          </ul>
-                          <span class="card-domain">d-velopr.github.io/realgsta</span>
-                        </a>
-                      </div>
+                    <div class="item">
+                      <a class="card-link long-url" href="https://d-velopr.github.io/realgsta/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/images/REALGSTA.jpeg" alt="REALGSTA" />
+                        <h4>REALGSTA</h4>
+                        <ul>
+                          <li><i class="fa fa-star"></i> TBD</li>
+                          <li><i class="fa fa-line-chart"></i> N/A</li>
+                        </ul>
+                        <span class="card-domain">d-velopr.github.io/realgsta</span>
+                      </a>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
-                      <div class="item">
-                        <a class="card-link" href="https://teamglitch6.com/" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/images/TG6.jpeg" alt="TG6" />
-                          <h4>TG6<br /><span class="card-domain">teamglitch6.com</span></h4>
-                          <ul>
-                            <li><i class="fa fa-star"></i> 4.5</li>
-                            <li><i class="fa fa-line-chart"></i> 20.1K</li>
-                          </ul>
-                        </a>
-                      </div>
+                    <div class="item">
+                      <a class="card-link" href="https://teamglitch6.com/" target="_blank" rel="noopener noreferrer">
+                        <img src="assets/images/TG6.jpeg" alt="TG6" />
+                        <h4>TG6<br /><span class="card-domain">teamglitch6.com</span></h4>
+                        <ul>
+                          <li><i class="fa fa-star"></i> 4.5</li>
+                          <li><i class="fa fa-line-chart"></i> 20.1K</li>
+                        </ul>
+                      </a>
                     </div>
-                    <div class="col-lg-12">
-                      <div class="main-button">
-                        <a href="browse.html">Discover Popular</a>
-                      </div>
-                    </div>
+                  </div>
+                  <div class="main-button">
+                    <a href="browse.html">Discover Popular</a>
                   </div>
                 </div>
               </div>
@@ -447,7 +439,7 @@
     <script src="assets/js/owl-carousel.js"></script>
     <script src="assets/js/tabs.js"></script>
     <script src="assets/js/popup.js"></script>
-    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/custom.js?v=2"></script>
     <script src="assets/js/site-search.js"></script>
   </body>
 </html>

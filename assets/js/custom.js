@@ -166,6 +166,77 @@
 
 	resetAutoplayOnInteraction('.owl-collection');
 
+	// Home "Most Popular" projects. Swipe or drag on any screen, arrows beside
+	// the heading, dots underneath. Four cards to a view from 992px keeps the
+	// density the grid had (and the card widths the long-URL layout in
+	// mobile.css was measured against); two on tablets; one on phones, with
+	// stagePadding showing a sliver of the next card so it reads as swipeable.
+	// Autoplay follows the other carousels' 9s/12s pace, pauses on hover, and
+	// stays off for visitors who ask for reduced motion.
+	var $popular = $('.owl-popular');
+	if ($popular.length) {
+		var reduceMotion = window.matchMedia &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		// loop:true clones cards at both ends. Keep the clones out of the tab
+		// order and screen readers so each project is announced once, and name
+		// the dots, which Owl renders as empty buttons.
+		$popular.on('initialized.owl.carousel refreshed.owl.carousel', function() {
+			var $c = $(this);
+			$c.find('.owl-item.cloned').attr('aria-hidden', 'true')
+				.find('a').attr('tabindex', '-1');
+			$c.find('.owl-dot').each(function(i) {
+				$(this).attr('aria-label', 'Show project set ' + (i + 1));
+			});
+		});
+
+		$popular.owlCarousel({
+			loop: true,
+			margin: 24,
+			nav: true,
+			navContainer: '.most-popular .popular-nav',
+			navText: [
+				'<i class="fa fa-chevron-left" aria-hidden="true"></i>',
+				'<i class="fa fa-chevron-right" aria-hidden="true"></i>'
+			],
+			navElement: 'button type="button"',
+			dots: true,
+			autoplay: !reduceMotion,
+			autoplayTimeout: 12000,
+			autoplayHoverPause: true,
+			smartSpeed: reduceMotion ? 0 : 600,
+			responsive: {
+				0: {
+					items: 1,
+					stagePadding: 28,
+					autoplayTimeout: 9000
+				},
+				576: {
+					items: 2,
+					autoplayTimeout: 9000
+				},
+				768: {
+					items: 2
+				},
+				992: {
+					items: 4
+				}
+			}
+		});
+
+		// The arrows live in the heading row (navContainer), outside the
+		// carousel, so resetAutoplayOnInteraction's click handler can't see
+		// them; restart the autoplay clock from here instead.
+		var $popularNav = $('.most-popular .popular-nav');
+		$popularNav.find('.owl-prev').attr('aria-label', 'Previous projects');
+		$popularNav.find('.owl-next').attr('aria-label', 'Next projects');
+		$popularNav.on('click', '.owl-prev, .owl-next', function() {
+			$popular.trigger('stop.owl.autoplay').trigger('play.owl.autoplay');
+		});
+
+		resetAutoplayOnInteraction('.owl-popular');
+	}
+
 	$('.owl-banner').owlCarousel({
 		items:1,
 		loop:true,
