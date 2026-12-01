@@ -9,12 +9,12 @@
  *
  * The chart is modelled on the Never Ending A&R growth chart: stacked areas
  * from zero, a bright line on each layer's top edge over a deep tinted fill,
- * alternating bands, a gridded y-axis in round steps, and a crosshair +
- * tooltip that follows the pointer, a finger, or the arrow keys. "All
+ * alternating bands and a gridded y-axis in round steps. Clicking or
+ * tapping anywhere on it (or Enter on the focused chart) opens one popup
+ * with every project's total today. "All
  * projects" stacks every launched project (oldest launch at the bottom);
  * picking one project redraws the chart with just that project, both axes
- * zoomed to its life since launch. With a mouse, clicking a layer in the
- * stacked view picks that project too. Hand-rolled SVG; no chart library.
+ * zoomed to its life since launch. Hand-rolled SVG; no chart library.
  *
  * Only a launch date and today's total are known per project, so each
  * project runs in a straight line from 0 at launch to its total and every
@@ -164,11 +164,6 @@
   function fullDate(t) {
     var d = new Date(t);
     return MON[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
-  }
-  function stopLabel(t, view) {
-    var d = new Date(t);
-    if (view.span > 400 && d.getUTCDate() === 1) return MON[d.getUTCMonth()] + " " + d.getUTCFullYear();
-    return fullDate(t);
   }
 
   function niceStep(max) {
@@ -361,9 +356,7 @@
   /* ------------------------------------------------------------- chart */
 
   var view = buildView(sel);
-  var active = -1;
   var api = { show: function () {}, hide: function () {} };
-  var pointerType = "mouse";
 
   function draw(animate) {
     var W = Math.max(280, Math.round(host.clientWidth || 760));
@@ -371,7 +364,7 @@
     var H = narrow ? 260 : 340;
 
     host.textContent = "";
-    host.classList.remove("hovering");
+    host.classList.remove("is-open");
     host.classList.toggle("is-stack", view.kind === "stack");
 
     if (view.kind === "empty") {
@@ -485,14 +478,8 @@
     svg.appendChild(svgEl("line", { x1: padL, y1: base, x2: padL + plotW, y2: base, class: "g-axis" }));
     svg.appendChild(svgEl("circle", { cx: x(t1), cy: yv(maxV), r: 4.5, class: "g-dot-end" }));
 
-    // hover layer
-    var cross = svgEl("line", { x1: 0, y1: padT, x2: 0, y2: base, class: "g-cross" });
-    var dot = svgEl("circle", { r: 4.5, class: "g-dot-hover" });
-    svg.appendChild(cross);
-    svg.appendChild(dot);
-
     var tip = el("div", "g-tip");
-    tip.setAttribute("aria-live", "polite");
+    tip.setAttribute("role", "status");
     host.appendChild(svg);
     host.appendChild(tip);
 
@@ -502,94 +489,48 @@
       });
     }
 
-    function show(i, layer) {
-      active = i;
-      var d = pts[i], px = x(d.t), isToday = d.t >= today;
-      var measured = !isToday && view.layers.some(function (p) { return p.measured[d.t]; });
-      host.classList.add("hovering");
-      cross.setAttribute("x1", px);
-      cross.setAttribute("x2", px);
-      dot.setAttribute("cx", px);
-      dot.setAttribute("cy", yv(d.total));
-
+    /* one simple popup: today's total for every project, whatever point
+       was clicked. In a single-project view that project's row is lit. */
+    function show(atX, atY) {
       tip.textContent = "";
-      var pre = isToday || measured ? "" : "≈ ";
-      tip.appendChild(el("strong", null, pre + fmtK(d.total) + (isToday ? "+" : "")));
-      tip.appendChild(el("span", null, (isToday ? "Today \u00b7 " + fullDate(d.t) : (measured ? "Measured" : "Estimate") + " \u00b7 " + stopLabel(d.t, view))));
-      if (view.kind === "stack") {
-        var rows = el("ul", "g-tip-rows");
-        projects.forEach(function (p) {
-          var k = view.layers.indexOf(p);
-          if (k < 0 || d.vals[k] <= 0) return;
-          var li = el("li", k === layer ? "is-hover" : null);
-          var key = el("i", "g-key");
-          key.style.background = p.color;
-          li.appendChild(key);
-          li.appendChild(el("em", null, p.name));
-          li.appendChild(el("b", null, fmtK(d.vals[k]) + (isToday ? "+" : "")));
-          rows.appendChild(li);
-        });
-        if (rows.childNodes.length) tip.appendChild(rows);
-        if (layer >= 0 && pointerType === "mouse") {
-          tip.appendChild(el("small", "g-tip-hint", "Click to see " + view.layers[layer].name + " on its own"));
-        }
-      }
+      tip.appendChild(el("strong", null, fmtK(portfolioTotal) + "+"));
+      tip.appendChild(el("span", null, "Total traffic \u00b7 " + fullDate(today)));
+      var rows = el("ul", "g-tip-rows");
+      projects.forEach(function (p) {
+        if (p.t0 == null) return;
+        var li = el("li", view.kind === "single" && view.layers[0] === p ? "is-current" : null);
+        var key = el("i", "g-key");
+        key.style.background = p.color;
+        li.appendChild(key);
+        li.appendChild(el("em", null, p.name));
+        li.appendChild(el("b", null, fmtK(p.total) + "+"));
+        rows.appendChild(li);
+      });
+      tip.appendChild(rows);
+      host.classList.add("is-open");
 
+      // beside the click, kept inside the chart's box
       var box = host.getBoundingClientRect();
-      var sx = (px / W) * box.width;
       var half = tip.offsetWidth / 2 + 4;
-      tip.style.left = Math.max(half, Math.min(box.width - half, sx)) + "px";
-      tip.style.top = ((yv(d.total) / H) * box.height) + "px";
+      tip.style.left = Math.max(half, Math.min(box.width - half, atX)) + "px";
+      tip.style.top = Math.max(tip.offsetHeight + 14, atY) + "px";
     }
-    function hide() { host.classList.remove("hovering"); }
+    function hide() { host.classList.remove("is-open"); }
 
-    function locate(clientX, clientY) {
-      var box = svg.getBoundingClientRect();
-      var rel = ((clientX - box.left) / box.width) * W;
-      var best = 0, bd = Infinity;
-      for (var k = 0; k < pts.length; k++) {
-        var dd = Math.abs(x(pts[k].t) - rel);
-        if (dd < bd) { bd = dd; best = k; }
-      }
-      // which stacked layer is under the pointer, if any
-      var layer = -1;
-      if (view.kind === "stack" && clientY != null) {
-        var py = ((clientY - box.top) / box.height) * H;
-        var val = (base - py) / plotH * yTop, c = 0, d = pts[best];
-        if (val >= 0 && val <= d.total) {
-          for (var j = 0; j < d.vals.length; j++) {
-            c += d.vals[j];
-            if (d.vals[j] > 0 && val <= c) { layer = j; break; }
-          }
-        }
-      }
-      return { i: best, layer: layer };
-    }
-
-    svg.addEventListener("pointermove", function (ev) { pointerType = ev.pointerType || "mouse"; });
-    svg.addEventListener("mousemove", function (ev) {
-      var at = locate(ev.clientX, ev.clientY);
-      show(at.i, at.layer);
-      svg.style.cursor = at.layer >= 0 ? "pointer" : "";
-    });
-    svg.addEventListener("mouseleave", function () {
-      svg.style.cursor = "";
-      if (document.activeElement !== host) hide();
-    });
     svg.addEventListener("click", function (ev) {
-      if (view.kind !== "stack" || pointerType !== "mouse") return;
-      var at = locate(ev.clientX, ev.clientY);
-      if (at.layer >= 0) select(view.layers[at.layer].id);
+      var box = host.getBoundingClientRect();
+      show(ev.clientX - box.left, ev.clientY - box.top);
     });
-    svg.addEventListener("touchstart", function (ev) {
-      pointerType = "touch";
-      if (ev.touches && ev.touches.length) show(locate(ev.touches[0].clientX).i, -1);
-    }, { passive: true });
-    svg.addEventListener("touchmove", function (ev) {
-      if (ev.touches && ev.touches.length) show(locate(ev.touches[0].clientX).i, -1);
-    }, { passive: true });
 
-    api = { show: show, hide: hide, count: pts.length };
+    // keyboard: Enter / Space opens it over today's point
+    api = {
+      show: function () {
+        var box = host.getBoundingClientRect();
+        show((x(t1) / W) * box.width, (yv(maxV) / H) * box.height);
+      },
+      hide: hide,
+      count: pts.length
+    };
   }
 
   function select(id, fromKeyboard) {
@@ -607,33 +548,24 @@
     });
     renderSummary();
     view = buildView(id);
-    active = -1;
     draw(true);
-    if (document.activeElement === host && api.count) api.show(api.count - 1, -1);
   }
 
-  // keyboard on the chart: arrows / Home / End step through the stops
-  host.addEventListener("focus", function () {
-    if (api.count) api.show(active >= 0 ? active : api.count - 1, -1);
-  });
-  host.addEventListener("blur", function () { api.hide(); });
   host.addEventListener("keydown", function (ev) {
     if (!api.count) return;
-    var i = active >= 0 ? active : api.count - 1;
-    if (ev.key === "ArrowLeft") i = Math.max(0, i - 1);
-    else if (ev.key === "ArrowRight") i = Math.min(api.count - 1, i + 1);
-    else if (ev.key === "Home") i = 0;
-    else if (ev.key === "End") i = api.count - 1;
-    else if (ev.key === "Escape") { api.hide(); return; }
-    else return;
-    ev.preventDefault();
-    api.show(i, -1);
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      if (host.classList.contains("is-open")) api.hide(); else api.show();
+    } else if (ev.key === "Escape") {
+      api.hide();
+    }
   });
+  host.addEventListener("blur", function () { api.hide(); });
 
-  // a tap anywhere else puts the tooltip away on touch screens
-  document.addEventListener("touchstart", function (ev) {
+  // a click or tap anywhere else puts the popup away
+  document.addEventListener("click", function (ev) {
     if (!host.contains(ev.target)) api.hide();
-  }, { passive: true });
+  });
 
   // first paint: "All projects", no fade
   chips.forEach(function (c, i) {

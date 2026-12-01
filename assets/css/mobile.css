@@ -578,7 +578,7 @@
    name over the total; the row is the filter and the legend). The chart
    is modelled on the Never Ending A&R one: stacked areas, a bright line
    on each layer's top edge over a deep tinted fill, recessive bands, grid and labels, and a
-   crosshair + tooltip. Everything sits flat on the section panel, with no
+   a click-for-totals popup. Everything sits flat on the section panel, with no
    inner card. Text wears the text greys, never a series colour; a colour
    dot beside a name carries identity. */
 
@@ -777,8 +777,7 @@
   position: relative;
   border-radius: 8px;
   outline: none;
-  /* a horizontal drag scrubs the chart; vertical still scrolls the page */
-  touch-action: pan-y;
+  cursor: pointer;
 }
 
 .growth-body:focus-visible {
@@ -844,29 +843,11 @@
   stroke-linejoin: round;
 }
 
-/* today's total, and the hover point that moves along it */
-.g-dot-end,
-.g-dot-hover {
+/* today's total */
+.g-dot-end {
   fill: #fff;
   stroke: #1f2122;
   stroke-width: 2;
-}
-
-.g-cross {
-  stroke: rgba(255, 255, 255, 0.35);
-  stroke-width: 1;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.g-dot-hover {
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.growth-body.hovering .g-cross,
-.growth-body.hovering .g-dot-hover {
-  opacity: 1;
 }
 
 .g-tip {
@@ -888,7 +869,7 @@
   transition: opacity 0.15s;
 }
 
-.growth-body.hovering .g-tip {
+.growth-body.is-open .g-tip {
   opacity: 1;
 }
 
@@ -924,8 +905,8 @@
   font-size: 12px;
 }
 
-/* the layer under the mouse */
-.g-tip-rows li.is-hover {
+/* the project being viewed */
+.g-tip-rows li.is-current {
   background: rgba(255, 255, 255, 0.07);
 }
 
@@ -935,7 +916,7 @@
   font-style: normal;
 }
 
-.g-tip-rows li.is-hover em {
+.g-tip-rows li.is-current em {
   color: #fff;
 }
 
@@ -950,12 +931,6 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-}
-
-.g-tip-hint {
-  margin-top: 5px;
-  color: #777;
-  font-size: 11px;
 }
 
 /* a project with no data yet */
@@ -1045,8 +1020,6 @@
   .growth-svg .g-area,
   .growth-svg .g-line,
   .growth-svg .g-dot-end,
-  .g-cross,
-  .g-dot-hover,
   .g-tip {
     transition: none;
   }
