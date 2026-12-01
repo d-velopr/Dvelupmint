@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="assets/css/owl.css" />
     <link rel="stylesheet" href="assets/css/animate.css" />
     <link rel="stylesheet" href="assets/css/site-search.css" />
-    <link rel="stylesheet" href="assets/css/mobile.css?v=13" />
+    <link rel="stylesheet" href="assets/css/mobile.css?v=15" />
     <link rel="stylesheet" href="assets/css/consent.css?v=1" />
     <link rel="stylesheet" href="assets/css/quote-button.css?v=3" />
 
@@ -309,7 +309,6 @@
                      Colours are fixed per project (validated in stack order,
                      oldest launch at the bottom); a new project takes the next
                      slot: #9887ef, #eb6263. -->
-                <div class="growth-filter" role="radiogroup" aria-label="Show traffic for"></div>
                 <figure class="growth-chart" aria-labelledby="growth-name">
                   <div class="growth-summary">
                     <img class="gs-thumb is-brand" src="assets/images/brand/dvelupmint-icon.svg" alt="" width="56" height="56" />
@@ -322,8 +321,7 @@
                       <a href="#" target="_blank" rel="noopener noreferrer">Visit Site</a>
                     </div>
                   </div>
-                  <div class="growth-body" data-chart="traffic" tabindex="0" role="group" aria-label="Traffic over time. Use the left and right arrow keys to step through it." aria-describedby="growth-note"></div>
-                  <p class="growth-note" id="growth-note">Today's totals are measured; each layer runs in a straight line from that project's launch, so earlier points are estimates.</p>
+                  <div class="growth-body" data-chart="traffic" tabindex="0" role="group" aria-label="Traffic over time. Use the left and right arrow keys to step through it."></div>
                   <!-- a table hidden with .visually-hidden still sizes to its content and widened
                        a 360px page, so the wrapper carries the class -->
                   <div class="visually-hidden">
@@ -363,6 +361,8 @@
                     }
                   </script>
                 </figure>
+                <!-- project tabs: the picker and the legend, under the chart -->
+                <div class="growth-filter" role="radiogroup" aria-label="Show traffic for"></div>
               </div>
               <div class="col-lg-12">
                 <div class="main-button">
@@ -405,7 +405,7 @@
     <script src="assets/js/tabs.js"></script>
     <script src="assets/js/popup.js"></script>
     <script src="assets/js/custom.js?v=2"></script>
-    <script src="assets/js/traffic-chart.js?v=9"></script>
+    <script src="assets/js/traffic-chart.js?v=10"></script>
     <script src="assets/js/site-search.js"></script>
   </body>
 </html>

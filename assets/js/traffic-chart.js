@@ -2,7 +2,7 @@
  * Dvelupmint "Web App Analytics" (home page).
  *
  * One data block, #traffic-data in index.html, drives the whole section:
- *   - the project tabs (a radio group above the chart; each tab shows a
+ *   - the project tabs (a radio group under the chart; each tab shows a
  *     colour dot, name and total, so the row is also the legend),
  *   - the summary row (thumbnail, name, launch, status, link),
  *   - the chart.
@@ -319,7 +319,6 @@
   var sName = summary && summary.querySelector(".gs-name");
   var sMeta = summary && summary.querySelector(".gs-meta");
   var sVisit = summary && summary.querySelector(".gs-visit");
-  var note = card ? card.querySelector(".growth-note") : null;
 
   var sSub = summary && summary.querySelector(".gs-sub");
 
@@ -333,13 +332,6 @@
 
   function renderSummary() {
     var p = sel === "all" ? null : byId[sel];
-    if (note) {
-      note.hidden = !!(p && p.total == null);
-      note.textContent = p
-        ? "Today's total is measured. The line from launch to today is a straight-line estimate."
-        : "Today's totals are measured; each layer runs in a straight line from that project's launch, " +
-          "so earlier points are estimates. Pick a project above, or click its layer, to see it on its own.";
-    }
     if (!summary) return;
     if (sThumb) {
       sThumb.src = p ? p.image : BRAND_ICON;

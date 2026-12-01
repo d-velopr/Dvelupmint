@@ -573,11 +573,11 @@
 /* ---------------------------------------------------------------------
    Traffic growth chart - home "Web App Analytics", every width
    ---------------------------------------------------------------------
-   Drawn by assets/js/traffic-chart.js. Top to bottom: a row of project
-   tabs (dot + name over the total; the row is the filter and the legend),
-   a summary row for the selected project, then the chart, modelled on the
-   Never Ending A&R one: stacked areas, a bright line on each layer's top
-   edge over a deep tinted fill, recessive bands, grid and labels, and a
+   Drawn by assets/js/traffic-chart.js. Top to bottom: a summary row for
+   the selected project, the chart, then a row of project tabs (dot +
+   name over the total; the row is the filter and the legend). The chart
+   is modelled on the Never Ending A&R one: stacked areas, a bright line
+   on each layer's top edge over a deep tinted fill, recessive bands, grid and labels, and a
    crosshair + tooltip. Everything sits flat on the section panel, with no
    inner card. Text wears the text greys, never a series colour; a colour
    dot beside a name carries identity. */
@@ -589,7 +589,8 @@
   position: relative;
   display: flex;
   gap: 10px;
-  margin: 0 -30px 22px;
+  /* the bottom margin clears the section button that hangs below */
+  margin: 22px -30px 34px;
   padding: 2px 30px 6px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -980,13 +981,6 @@
   max-width: 340px;
   color: #999;
   font-size: 13px;
-  line-height: 1.5;
-}
-
-.growth-note {
-  margin: 12px 0 0;
-  color: #777;
-  font-size: 12px;
   line-height: 1.5;
 }
 
