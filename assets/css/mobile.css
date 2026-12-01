@@ -49,6 +49,13 @@
    side by side on one line rather than the template's stacked pair: the domain
    below already takes a full line of its own, so the stacked version left the
    card taller than the five that keep the template layout. */
+/* A gap between the name and the metric row, so where the two only just fit
+   on one line (992-1199px, "AE-OC" + its metrics) the metrics drop beneath
+   the name instead of touching it. */
+.most-popular .long-url h4 {
+  margin-right: 12px;
+}
+
 .most-popular .long-url ul {
   display: flex;
   align-items: baseline;
@@ -93,6 +100,23 @@
 
 .most-popular .owl-popular .item {
   background-color: #1f2122;
+}
+
+/* Edge-to-edge thumbnails. The screenshot used to be a second rounded box
+   inset 15px inside the card; it now runs to the card's top and side edges
+   and the card's own rounded corners clip it. Only the text keeps the 15px
+   side inset, so the content width the long-URL rules were measured against
+   is unchanged - the image just gains the 30px the inset took. */
+.most-popular .owl-popular .item {
+  padding: 0 15px 24px;
+  overflow: hidden;
+}
+
+.most-popular .owl-popular .item img {
+  width: calc(100% + 30px);
+  max-width: none;
+  margin: 0 -15px;
+  border-radius: 0;
 }
 
 .owl-popular {
