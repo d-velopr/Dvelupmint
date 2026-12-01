@@ -10,77 +10,84 @@
  * hairline, #ec6090 accent.
  */
 
-/* Home "Most Popular" cards, at every width. The rating list floats right
-   of the name; when a long domain pushes it onto its own line, nothing
-   contained the float and it hung out of the bottom of the card. That
-   happens on phones, tablets, and 1024-1280px desktops alike. */
+/* Home "Most Popular" cards, at every width: thumbnail, name, then one row
+   with the project's domain on the left and its total traffic on the
+   right. The cards in a view stretch to the tallest (flex stage below) and
+   the row is pushed to the card's bottom, so the rows line up across a
+   view. The domain is metadata - 12px grey, the real destination printed in
+   full. A long domain may break across lines (preferably before its .com,
+   via <wbr />); the figure never wraps. */
+.most-popular .owl-popular .item {
+  display: flex;
+  flex-direction: column;
+}
+
 .most-popular .card-link {
-  display: flow-root;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 
-/* Project domain labels. The cards used to show a shortened label
-   ("AutomotiveEntOC.com") over a link that went somewhere else; they now print
-   the real destination, which is about twice as long as anything the template
-   was drawn for. Three panels show a domain under a project name and each one
-   broke differently. Throughout, the domain is treated as metadata rather than
-   a title - it drops a size and is allowed to wrap, while the name above it
-   keeps its weight. A 29-character domain overruns a 1280px desktop as readily
-   as a phone, so most of this is not behind a media query.
-
-   Home "Most Popular". Most cards keep the template's own arrangement - name
-   and domain stacked on the left, the two metrics stacked to their right - and
-   the grid stays four across. That only works while the domain fits the ~174px
-   left beside the metrics, which five of the eight do.
-
-   The three long ones (automotiveentertainmentoc.com and the two GitHub Pages
-   URLs) cannot: measured in the page, the longest needs 201px at 12px. Those
-   cards close the h4 after the name and emit the domain as a sibling after the
-   metric list instead, so clearing the float drops it onto a full-width line of
-   its own underneath - the metrics stay where they always were, above it. */
-
-/* One size for every domain, short or long, so the grid reads evenly. The
-   template inherited 15px from the h4, which the long URLs cannot afford. */
-.most-popular .item .card-domain {
-  font-size: 12px;
-  line-height: 1.5;
+.most-popular .item h4 {
+  display: block;
 }
 
-/* The three long-URL cards carry .long-url on the link. Their metric list runs
-   side by side on one line rather than the template's stacked pair: the domain
-   below already takes a full line of its own, so the stacked version left the
-   card taller than the five that keep the template layout. */
-/* A gap between the name and the metric row, so where the two only just fit
-   on one line (992-1199px, "AE-OC" + its metrics) the metrics drop beneath
-   the name instead of touching it. */
-.most-popular .long-url h4 {
-  margin-right: 12px;
-}
-
-.most-popular .long-url ul {
+.most-popular .card-foot {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 7px;
 }
 
-.most-popular .long-url ul li {
-  text-align: left;
+.most-popular .item .card-foot span {
+  margin-top: 0;
+}
+
+.most-popular .item .card-domain {
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  /* break only when it must; the <wbr /> before the TLD is the first choice */
+  overflow-wrap: anywhere;
+}
+
+.most-popular .item .card-stat {
+  flex: none;
+  color: #fff;
+  font-size: 14px;
   white-space: nowrap;
 }
 
-/* Long-URL cards only: the domain sits outside the h4, after the metric list.
-   break-all because between 992 and 1199 the four-card grid squeezes a card to
-   ~140px of content - narrower than any readable size of these URLs - so they
-   wrap there whatever happens, and filling each line beats orphaning "d-". */
-.most-popular .card-link > .card-domain {
-  clear: both;
-  margin-top: 6px;
-  word-break: break-all;
+.most-popular .card-stat i {
+  color: #ec6090;
+}
+
+/* not live yet: the card is a <div>, not a link */
+.most-popular .is-soon {
+  cursor: default;
+}
+
+.most-popular .item .card-stat-soon {
+  color: #777;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Analytics row for a project with no live site yet: the Visit Site
+   button becomes a muted, non-interactive "Coming Soon". */
+.main-border-button a.is-disabled,
+.main-border-button a.is-disabled:hover {
+  border-color: #4a4c4d;
+  background: transparent;
+  color: #777;
+  cursor: default;
 }
 
 /* Home "Most Popular" swipe carousel (.owl-popular, set up in custom.js).
    The cards used to sit in a Bootstrap grid and stack six deep on a phone;
-   Owl now lays them out in a row you swipe, four to a view from 992px so the
-   card widths match what the long-URL rules above were measured against.
+   Owl now lays them out in a row you swipe, four to a view from 992px.
 
    Owl sizes each slide but not its height, so cards with a two-line domain
    stood taller than their neighbours. A flex stage stretches every slide to
@@ -105,8 +112,7 @@
 /* Edge-to-edge thumbnails. The screenshot used to be a second rounded box
    inset 15px inside the card; it now runs to the card's top and side edges
    and the card's own rounded corners clip it. Only the text keeps the 15px
-   side inset, so the content width the long-URL rules were measured against
-   is unchanged - the image just gains the 30px the inset took. */
+   side inset; the image just gains the 30px the inset took. */
 .most-popular .owl-popular .item {
   padding: 0 15px 24px;
   overflow: hidden;

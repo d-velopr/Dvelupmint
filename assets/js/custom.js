@@ -167,9 +167,9 @@
 	resetAutoplayOnInteraction('.owl-collection');
 
 	// Home "Most Popular" projects. Swipe or drag on any screen, arrows beside
-	// the heading, dots underneath. Four cards to a view from 992px keeps the
-	// density the grid had (and the card widths the long-URL layout in
-	// mobile.css was measured against); two on tablets; one on phones, with
+	// the heading, dots underneath. Three cards to a view from 992px and four
+	// from 1200px (narrower than that, a card can't fit its domain and figure
+	// on one line); two on tablets; one on phones, with
 	// stagePadding showing a sliver of the next card so it reads as swipeable.
 	// Autoplay follows the other carousels' 9s/12s pace, pauses on hover, and
 	// stays off for visitors who ask for reduced motion.
@@ -219,6 +219,9 @@
 					items: 2
 				},
 				992: {
+					items: 3
+				},
+				1200: {
 					items: 4
 				}
 			}
