@@ -571,198 +571,245 @@
 }
 
 /* ---------------------------------------------------------------------
-   Total traffic chart - home "Web App Analytics", every width
+   Traffic growth chart - home "Web App Analytics", every width
    ---------------------------------------------------------------------
-   A plain table drawn as horizontal bars, so screen readers get the
-   project/value pairs as a real table and nothing hangs on colour. One
-   series, in the site accent (validated against #1f2122 and #27292a:
-   lightness, chroma and 3:1 contrast all pass). Bars are 14px thick with a
-   4px rounded data end and a square baseline; every value is printed at
-   its bar's tip, so there is no axis. Text stays in the text greys, never
-   the bar colour. The tooltip only adds share and launch date - the value
-   itself is always visible. */
-.usage-chart {
+   Drawn by assets/js/traffic-chart.js, modelled on the Never Ending A&R
+   growth chart: stacked areas, a bright line on each layer's top edge, deep
+   tinted fills, recessive year bands, grid and axis labels, and a
+   crosshair + tooltip. Text wears the text greys, never a series colour;
+   a colour key beside a name carries identity. */
+.growth-chart {
   margin: 0 0 34px;
 }
 
-.usage-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
+.growth-head {
   margin-bottom: 18px;
 }
 
-.usage-head h5 {
+.growth-head h5 {
   margin: 0;
   color: #fff;
-  font-size: 16px;
-  font-weight: 600;
+  line-height: 1.2;
 }
 
-.usage-legend {
+.growth-total {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.growth-sub {
+  color: #999;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.growth-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
-  margin: 0;
+  gap: 8px 20px;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.usage-legend li {
+.growth-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   color: #999;
   font-size: 13px;
 }
 
-.usage-key {
-  display: inline-block;
-  width: 14px;
-  height: 10px;
-  border-radius: 0 3px 3px 0;
-}
-
-.usage-key-bar {
-  background: #ec6090;
-}
-
-/* "No data" is an empty track: a hairline where a bar would start. */
-.usage-key-none {
-  width: 14px;
-  height: 1px;
-  border-radius: 0;
-  background: #666;
-}
-
-.usage-bars {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.usage-bars th,
-.usage-bars td {
-  padding: 7px 0;
-  vertical-align: middle;
-}
-
-.usage-bars tbody th {
-  width: 1%;
-  padding-right: 18px;
-  white-space: nowrap;
+.growth-legend b {
   color: #fff;
-  font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* The track: a 1px baseline on the left, the bar growing from it, the
-   value right after the bar's end. 64px is kept for the label so the
-   longest bar's value still fits inside the row. */
-.usage-bars td {
-  border-left: 1px solid #353637;
-  padding-left: 0;
-  white-space: nowrap;
-}
-
-/* The track div (not the td) is the positioning box, so the tooltip's
-   percentage width resolves against it - inside a table cell it did not,
-   and the hidden tooltips widened a 360px page. */
-.usage-track {
-  position: relative;
-}
-
-.usage-bar {
-  display: inline-block;
-  vertical-align: middle;
-  width: calc((100% - 64px) * var(--v));
-  min-width: 2px;
-  height: 14px;
-  border-radius: 0 4px 4px 0;
-  background: #ec6090;
-  transition: opacity 0.2s;
-}
-
-.usage-val {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 8px;
-  color: #ccc;
-  font-size: 14px;
-}
-
-.usage-bars .no-data .usage-key-none {
-  vertical-align: middle;
-}
-
-.usage-bars .no-data .usage-val {
+.growth-legend .growth-legend-pending {
   color: #666;
   font-style: italic;
 }
 
-/* Hover or keyboard focus on a row: the other bars step back, and the row
-   shows its share of the portfolio and launch date above the bar. */
-.usage-bars tbody tr {
-  outline: none;
+.growth-key {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
 }
 
-.usage-bars tbody:hover tr:not(:hover) .usage-bar,
-.usage-bars tbody:focus-within tr:not(:focus) .usage-bar {
-  opacity: 0.4;
-}
-
-.usage-bars tr:focus-visible th {
-  text-decoration: underline;
-  text-decoration-color: #ec6090;
-  text-underline-offset: 4px;
-}
-
-.usage-track[data-tip]::after {
-  content: attr(data-tip);
-  position: absolute;
-  left: 8px;
-  bottom: calc(100% - 4px);
-  z-index: 2;
-  padding: 5px 10px;
-  border: 1px solid #353637;
+.growth-body {
+  position: relative;
   border-radius: 8px;
-  background: #27292a;
-  color: #ccc;
+  outline: none;
+  /* a horizontal drag scrubs the chart; vertical still scrolls the page */
+  touch-action: pan-y;
+}
+
+.growth-body:focus-visible {
+  box-shadow: 0 0 0 2px #ec6090;
+}
+
+.growth-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.g-band {
+  fill: rgba(255, 255, 255, 0.025);
+}
+
+.g-grid {
+  stroke: #353637;
+  stroke-width: 1;
+}
+
+.g-axis {
+  stroke: #4a4c4d;
+  stroke-width: 1;
+}
+
+.g-ylabel,
+.g-xlabel {
+  font-family: "Poppins", sans-serif;
   font-size: 12px;
-  line-height: 1.4;
-  white-space: normal; /* the cell is nowrap; the tooltip must wrap */
-  width: max-content;
-  max-width: calc(100% - 8px);
-  pointer-events: none;
+  fill: #888;
+}
+
+.g-ylabel {
+  text-anchor: end;
+}
+
+.g-xlabel {
+  font-weight: 500;
+}
+
+.g-area {
+  stroke: none;
+}
+
+.g-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* today's total, and the hover point that moves along it */
+.g-dot-end,
+.g-dot-hover {
+  fill: #fff;
+  stroke: #1f2122;
+  stroke-width: 2;
+}
+
+.g-cross {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1;
   opacity: 0;
   transition: opacity 0.15s;
 }
 
-.usage-bars tr:hover .usage-track[data-tip]::after,
-.usage-bars tr:focus .usage-track[data-tip]::after {
+.g-dot-hover {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.growth-body.hovering .g-cross,
+.growth-body.hovering .g-dot-hover {
   opacity: 1;
 }
 
+.g-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 11px;
+  border: 1px solid #353637;
+  border-radius: 10px;
+  background: #27292a;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 14px));
+  transition: opacity 0.15s;
+}
+
+.growth-body.hovering .g-tip {
+  opacity: 1;
+}
+
+.g-tip strong {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.g-tip > span {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.g-tip-rows {
+  display: grid;
+  gap: 3px;
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  border-top: 1px solid #353637;
+  list-style: none;
+}
+
+.g-tip-rows li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.g-tip-rows em {
+  flex: 1;
+  color: #999;
+  font-style: normal;
+}
+
+.g-tip-rows b {
+  margin-left: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.growth-note {
+  margin: 12px 0 0;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 @media (max-width: 767px) {
-  /* Names wrap on a phone ("Never Ending / A&R") so the bars keep most of
-     the row; unwrapped, the longest name left AE-OC a 78px bar at 360px. */
-  .usage-bars tbody th {
-    width: 38%;
-    padding-right: 12px;
-    white-space: normal;
-    font-size: 13px;
-    line-height: 1.3;
+  .growth-total {
+    font-size: 24px;
   }
 
-  .usage-val {
+  .growth-sub {
+    display: block;
+    margin-top: 4px;
     font-size: 13px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .usage-bar,
-  .usage-track[data-tip]::after {
+  .g-cross,
+  .g-dot-hover,
+  .g-tip {
     transition: none;
   }
 }
